@@ -176,17 +176,25 @@ jobs:
               echo "- **Download Instructions:** Download \`${ASSET_NAME}\` directly from the **Assets** section of the GitHub Release page above."
               echo "- **Backup Artifact:** The GitHub Actions artifact \`app-debug-apk\` is also available on this workflow run as a backup."
             } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::warning::GitHub Release publishing failed, but the APK build (${BUILD_OUTCOME}) and Actions artifact upload (${ARTIFACT_OUTCOME}) completed."
-            echo "Actions artifact 'app-debug-apk' remains available for download from the workflow run."
+          elif [ "$BUILD_OUTCOME" = "success" ] && [ "$ARTIFACT_OUTCOME" = "success" ]; then
+            echo "::warning::GitHub Release publishing failed, but the APK build succeeded."
+            echo "The Actions artifact named app-debug-apk remains available for download."
 
             {
               echo "### Debug APK Built — GitHub Release Publishing Failed"
               echo ""
               echo "> **Warning:** Publishing to GitHub Releases failed, so no release URL is available."
               echo ""
+              echo "- **APK Build:** Succeeded"
+              echo "- **Actions Artifact:** \`app-debug-apk\` remains available on this workflow run."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::APK build or artifact upload did not complete (build: ${BUILD_OUTCOME}, artifact: ${ARTIFACT_OUTCOME}). Release publishing was not completed."
+            {
+              echo "### Debug APK Workflow Did Not Complete"
+              echo ""
               echo "- **APK Build Outcome:** ${BUILD_OUTCOME}"
               echo "- **Actions Artifact Upload Outcome:** ${ARTIFACT_OUTCOME}"
-              echo "- **Backup Download:** The Actions artifact named \`app-debug-apk\` remains available on this workflow run."
+              echo "- **Release Publishing Outcome:** ${RELEASE_OUTCOME}"
             } >> "$GITHUB_STEP_SUMMARY"
           fi
