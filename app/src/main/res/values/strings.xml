@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Battery Indicator iOS</string>
+    <string name="nav_animations">Animations</string>
+    <string name="nav_status_bar">Status Bar</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_alarms">Alarms</string>
+    <string name="charging_play_title">Charging Play</string>
+    <string name="launch_theater">Preview Full Screen</string>
+    <string name="status_charging">Charging</string>
+    <string name="status_discharging">On Battery</string>
+    <string name="status_full">Fully Charged</string>
+    <string name="status_not_charging">Standby</string>
+    <string name="pick_custom_photo">Custom Charging Photo</string>
+    <string name="clear_custom_photo">Remove Photo</string>
+    <string name="live_indicator_title">Live Status Bar Battery Icon</string>
+    <string name="live_indicator_desc">Show your custom iOS battery indicator in the Android status bar</string>
+    <string name="full_alarm_title">Full Battery Alarm</string>
+    <string name="low_alarm_title">Low Battery Alert</string>
+    <string name="battery_saver_title">One-Tap Battery Saver</string>
+    <string name="notification_channel_indicator">Live Battery Indicator</string>
+    <string name="notification_channel_alarm">Battery Level Alarms</string>
+    <string name="action_stop_alarm">Stop Alarm</string>
+</resources>

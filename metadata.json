@@ -1,0 +1,6 @@
+{
+  "name": "Battery Indicator iOS",
+  "description": "Charging animations, customizable iOS-style status bar and Dynamic Pill battery indicators, full-charge alarms, custom charging photos and sounds, and live battery health telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
